@@ -97,7 +97,8 @@ async def call(
     if not api_key:
         raise ArgumentError("ANTHROPIC_API_KEY is not defined")
 
-    model = "claude-sonnet-4-5"
+    # NOTE: claude-sonnet-4-5 was retired on 2026-11-30. Use its active successor.
+    model = "claude-sonnet-5-5"
     client = anthropic.AsyncAnthropic(api_key=api_key)
 
     try:
@@ -127,8 +128,8 @@ async def call(
                 system=system_prompt,
                 max_tokens=MAX_TOKENS,
                 stream=False,
-                temperature=1.0,
-                thinking={"type": "enabled", "budget_tokens": 2048},
+                thinking={"type": "adaptive"},
+                output_config={"effort": "medium"},
             )
         else:
             response = await client.messages.create(
@@ -137,7 +138,7 @@ async def call(
                 system=system_prompt,
                 max_tokens=MAX_TOKENS,
                 stream=False,
-                temperature=1.0,
+                thinking={"type": "disabled"},
             )
 
         text_blocks = [block for block in response.content if block.type == "text"]
