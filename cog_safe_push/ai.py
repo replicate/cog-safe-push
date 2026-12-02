@@ -128,8 +128,8 @@ async def call(
                 system=system_prompt,
                 max_tokens=MAX_TOKENS,
                 stream=False,
-                temperature=1.0,
-                thinking={"type": "enabled", "budget_tokens": 2048},
+                thinking={"type": "adaptive"},
+                output_config={"effort": "medium"},
             )
         else:
             response = await client.messages.create(
@@ -138,7 +138,7 @@ async def call(
                 system=system_prompt,
                 max_tokens=MAX_TOKENS,
                 stream=False,
-                temperature=1.0,
+                thinking={"type": "disabled"},
             )
 
         text_blocks = [block for block in response.content if block.type == "text"]
