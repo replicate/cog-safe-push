@@ -97,7 +97,8 @@ async def call(
     if not api_key:
         raise ArgumentError("ANTHROPIC_API_KEY is not defined")
 
-    model = "claude-sonnet-4-5"
+    # NOTE: claude-sonnet-4-5 was retired on 2026-11-30. Use its active successor.
+    model = "claude-sonnet-5-5"
     client = anthropic.AsyncAnthropic(api_key=api_key)
 
     try:
